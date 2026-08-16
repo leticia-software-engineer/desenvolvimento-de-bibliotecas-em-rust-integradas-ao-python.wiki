@@ -54,7 +54,7 @@ No geral, o Python se torna uma linguagem de programação bastante eficiente, s
 
 Porém, quando se trata de tarefas e cálculos mais complexos, que exigem mais desempenho da CPU e controle de memória, o python pode ter gargalos e ser menos eficiente no processo. 
 
-Por isso, a integração do Rust, com o auxílio do Py03 e Maturin, é uma ótima opção para unir os benefícios de uma linguagem de baixo nível ao python, como a performance e segurança do código, a compilação nativa e a tipagem estática de dados, que são úteis para promover o desempenho dos processos.
+Por isso, a integração do Rust, com o auxílio do Py03 e Maturin, é uma ótima opção para unir os benefícios de uma linguagem de baixo nível ao python, como a performance e segurança do código, a compilação nativa e a tipagem estática de dados, que são úteis para promover o desempenho dos processos. [7]
 
 Dessa forma, o projeto final se torna eficiente com a integração ao Rust, mas sem perder a capacidade e facilidade de manutenção, extensão e compartilhamento dos códigos em Python.
 
@@ -74,4 +74,4 @@ Dessa forma, o projeto final se torna eficiente com a integração ao Rust, mas 
 
 [6] BRASIL, Comunidade Rust. Rust vs Python 2026: Comparação Completa. Disponível em: <https://rustlang.com.br/blog/rust-vs-python-2026/>. Acesso em: 16 ago. 2026.
 
-[7]
+[7] MATTHIEUL. How to Mix Rust and Python in Your Project. Disponível em: <https://medium.com/@MatthieuL49/a-mixed-rust-python-project-24491e2af424>. Acesso em: 16 ago.. 2026.
