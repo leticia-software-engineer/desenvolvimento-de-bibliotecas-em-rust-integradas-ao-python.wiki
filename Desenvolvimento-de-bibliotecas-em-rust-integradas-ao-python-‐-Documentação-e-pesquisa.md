@@ -29,3 +29,8 @@ Sabendo disso, a grande proposta do nosso trabalho é como conciliar essas lingu
 ## Interoperabilidade com Python
 
 ## Análise Crítica
+
+## Referências
+
+[1] BOEIRA, Julia Naomi. Programação Funcional e Concorrente em Rust. Editora Casa do Código, 2018.
+[2]
