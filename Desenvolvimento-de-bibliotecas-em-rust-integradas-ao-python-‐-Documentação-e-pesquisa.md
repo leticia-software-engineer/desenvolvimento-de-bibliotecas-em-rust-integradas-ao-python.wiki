@@ -50,6 +50,14 @@ Mas você pode se perguntar, se Rust é tão bom assim, por que Python ainda é 
 
 ## Interoperabilidade com Python
 
+No geral, o Python se torna uma linguagem de programação bastante eficiente, se tratando do fluxo de desenvolvimento de um projeto, por conta de sua abordagem interpretada e tipagem dinâmica dos dados, além de não necessitar de um compilador para ser executado. 
+
+Porém, quando se trata de tarefas e cálculos mais complexos, que exigem mais desempenho da CPU e controle de memória, o python pode ter gargalos e ser menos eficiente no processo. 
+
+Por isso, a integração do Rust, com o auxílio do Py03 e Maturin, é uma ótima opção para unir os benefícios de uma linguagem de baixo nível ao python, como a performance e segurança do código, a compilação nativa e a tipagem estática de dados, que são úteis para promover o desempenho dos processos.
+
+Dessa forma, o projeto final se torna eficiente com a integração ao Rust, mas sem perder a capacidade e facilidade de manutenção, extensão e compartilhamento dos códigos em Python.
+
 ## Análise Crítica
 
 ## Referências
@@ -65,3 +73,5 @@ Mas você pode se perguntar, se Rust é tão bom assim, por que Python ainda é 
 [5] MROCZEK, Przemysław; MAŃTURZ, Jakub; MIŁOSZ, Marek. Análise comparativa de Python e Rust: avaliando seu impacto combinado no desempenho. Revista do Instituto de Ciências da Computação , v. 137-141, 2025. 
 
 [6] BRASIL, Comunidade Rust. Rust vs Python 2026: Comparação Completa. Disponível em: <https://rustlang.com.br/blog/rust-vs-python-2026/>. Acesso em: 16 ago. 2026.
+
+[7]
