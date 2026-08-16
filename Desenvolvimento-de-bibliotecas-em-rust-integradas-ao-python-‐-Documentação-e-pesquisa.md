@@ -55,3 +55,7 @@ Mas você pode se perguntar, se Rust é tão bom assim, por que Python ainda é 
 
 [1] BOEIRA, Julia Naomi. Programação Funcional e Concorrente em Rust. Editora Casa do Código, 2018.
 [2]
+[3] Medium. Disponível em: <https://medium.com/@mdbaraujo/pyo3-integra%C3%A7%C3%A3o-entre-rust-e-python-4afbbf7f9bbe>. Acesso em: 16 ago. 2026.
+[4] Pydantic 1 vs 2: A Speed Comparison, https://janhendrikewers.uk/pydantic-1-vs-2-a-benchmark- test, [21.11.2024].
+[5] MROCZEK, Przemysław; MAŃTURZ, Jakub; MIŁOSZ, Marek. Análise comparativa de Python e Rust: avaliando seu impacto combinado no desempenho. Revista do Instituto de Ciências da Computação , v. 137-141, 2025. 
+[6] BRASIL, Comunidade Rust. Rust vs Python 2026: Comparação Completa. Disponível em: <https://rustlang.com.br/blog/rust-vs-python-2026/>. Acesso em: 16 ago. 2026.
