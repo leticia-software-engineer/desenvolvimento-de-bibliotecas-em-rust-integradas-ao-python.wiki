@@ -24,7 +24,26 @@ Diante disso, a grande proposta do nosso trabalho é como conciliar essas lingua
 
 ## Conceitos, características, funcionamento e mecanismos de aplicação
 
-## Comparação com outras linguagens
+## Comparação do Rust com o Python
+
+Embora Python seja versátil, seu desempenho em operações intensivas em CPU é limitado. Rust oferece a possibilidade de escrever trechos de código de alto desempenho que podem ser utilizados de maneira integrada como módulos em aplicações Python[3]. Considerando que o Rust apresenta uma maior eficiência em relação ao python, como já mencionado, o Rust também pode ser um aliado do python, e unir essas tecnologias permite o desenvolvimento de sistemas muito poderosos. Ferramentas como PyO3 e Maturin são usadas para essa conjugação. 
+
+Um exemplo de sucesso da junção de Rust e Python é a própria biblioteca Pydantic V2 do Python, muito utilizada em aplicações Web com o framework  Fast Api, que ao ter seu núcleo reescrito em Rust, passou a apresentar um desempenho de 5 a 50 vezes maior que a versão anterior. [4] Além disso, ao considerar uma pesquisa realizada por Jakub Mańturz e
+Marek Miłosz documentada no artigo “Comparative analysis of Python and Rust: evaluating their combined impact on performance” notou-se que ao analisar o desempenho temporal comparando as linguagens de programação Python e Rust aplicadas a algoritmos de ordenação com uma amostra de 100 conjuntos de dados, cada um contendo 10.000 números inteiros não ordenados, variando de: 1 até 100.000.000, o Rust conseguiu concluir a ordenação em todos os algoritmos aplicados em um tempo significativamente inferior ao tempo que o python precisou para estruturar esses dados[5], isso se dá pelo fato de que o Rust é uma linguagem compilada de baixo nível que traduz o código diretamente para a máquina antes de rodar, enquanto o Python é uma linguagem interpretada que roda linha por linha em tempo de execução. Além disso, o Rust gerencia a memória de forma rígida sem coletor de lixo e permite o uso total de vários núcleos de CPU sem travas.
+
+<img width="538" height="543" alt="Captura de tela 2026-08-15 233258" src="https://github.com/user-attachments/assets/3e4e2640-9cb9-494c-a8b9-a0fc603215fd" />
+
+A imagem acima exibe os resultados obtidos com os testes utilizando os algoritmos de ordenação presentes no artigo citado[5].
+
+<img width="1193" height="694" alt="Captura de tela 2026-08-15 235442" src="https://github.com/user-attachments/assets/2636b231-5f80-4e2e-af96-7febff933bb9" />
+
+<img width="1186" height="548" alt="Captura de tela 2026-08-15 235551" src="https://github.com/user-attachments/assets/25ac9565-0651-482d-8efa-c7ad6cd9e2a3" />
+
+<img width="1219" height="440" alt="Captura de tela 2026-08-15 235631" src="https://github.com/user-attachments/assets/c0bf8cd8-0a46-470f-b284-6bd803a590d7" />
+
+As imagens acima foram retiradas do site oficial do Rust[6] onde é possível visualizar o Benchmark que eles fazem com outras linguagens de programação, nesse caso, com o python, e como é possível visualizar, o Rust segue demonstrando melhor performance nos diversos aspectos avaliados.
+
+Mas você pode se perguntar, se Rust é tão bom assim, por que Python ainda é tão utilizado? E a resposta é simples, tudo depende do projeto, python apresenta uma ampla gama de bibliotecas e suporte para o desenvolvimento de IA, para as áreas de dados e automação, além de ter uma alta curva de aprendizado, ser mais rápida em contextos de treinamento de desenvolvedores e no próprio desenvolvimento por ser menos verbosa, acaba acelerando o desenvolvimento, por isso, uma alternativa melhor do que substituir a linguagem é poder utilizar o Rust para desenvolver bibliotecas para o python, aumentando o potencial da linguagem e tornando os projetos cada vez mais eficientes e poderosos, assim como aconteceu com o Pydantic.
 
 ## Exemplos práticos
 
