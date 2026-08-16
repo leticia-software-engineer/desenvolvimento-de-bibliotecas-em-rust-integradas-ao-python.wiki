@@ -126,3 +126,9 @@ Em suma, a utilização de Rust é mais justificada por suas características es
 [6] BRASIL, Comunidade Rust. Rust vs Python 2026: Comparação Completa. Disponível em: <https://rustlang.com.br/blog/rust-vs-python-2026/>. Acesso em: 16 ago. 2026.
 
 [7] MATTHIEUL. How to Mix Rust and Python in Your Project. Disponível em: <https://medium.com/@MatthieuL49/a-mixed-rust-python-project-24491e2af424>. Acesso em: 16 ago.. 2026.
+
+[8] KLABNIK, Steve; NICHOLS, Carol; KRYCHO, Chris. The Rust Programming Language. Rust Documentation, [s.d.]. Disponível em:[ https://doc.rust-lang.org/book/](https://doc.rust-lang.org/book/). Acesso em: 16 ago. 2026. 
+
+[9] INTRODUCTION - Maturin User Guide. Maturin, [s.d.]. Disponível em:[ https://www.maturin.rs/](https://www.maturin.rs/). Acesso em: 16 ago. 2026. 
+
+[10] INTRODUCTION - PyO3 user guide. PyO3, [s.d.]. Disponível em:[ https://pyo3.rs/v0.29.2/](https://pyo3.rs/v0.29.2/). Acesso em: 16 ago. 2026.
