@@ -24,6 +24,49 @@ Diante disso, a grande proposta do nosso trabalho é como conciliar essas lingua
 
 ## Conceitos, características, funcionamento e mecanismos de aplicação
 
+### Principais Conceitos
+
+A integração entre Rust e Python baseia-se na criação de extensões nativas. Em vez de executar scripts inteiros em Rust, partes críticas do código são isoladas em bibliotecas estáticas ou dinâmicas compiladas em código de máquina e expostas como módulos no ecossistema Python. Esses são os principais conceitos dessa arquitetura:
+- ABI / C-ABI (Application Binary Interface): O interpretador padrão do Python (CPython) é escrito em C e expõe uma API binária nativa. O Rust possui suporte para a chamada de funções externas via C-ABI, atuando como uma linguagem capaz de interagir diretamente no nível do CPython sem adicionar uma camada genérica pesada.
+- Foreign Function Interface (FFI): É o mecanismo que permite que linguagens de programação distintas invoquem rotinas umas das outras. No ecossistema Rust-Python, o FFI faz a ponte direta entre a memória gerenciada pelo Python e a memória gerenciada pelo Rust.
+- Bindings Ergonômicos (PyO3): Em vez de escrever FFI manual lidando diretamente com os ponteiros C, o ecossistema moderno utiliza o PyO3 — uma biblioteca que gera automaticamente o código FFI necessário utilizando macros procedurais em Rust (#[pyfunction], #[pymodule], #[pyclass]).
+
+### Características Principais
+
+- Segurança de Memória sem Garbage Collector, diferente das extensões tradicionais escritas em C ou C++, que são propensas a vazamentos de memória, double free ou buffer overflow, o Rust previne falhas de memória em tempo de compilação por meio dos conceitos de Ownership, Borrowing e Lifetimes.
+- Liberação do GIL (Global Interpreter Lock), o Python limita a execução de threads simultâneas em CPU devido ao GIL. Em Rust, é possível liberar o GIL de forma segura durante a execução de tarefas computacionalmente intensivas, permitindo paralelismo real e computação multithreaded sem travar o interpretador.
+- Mapeamento transparente de tipos, o PyO3 realiza a conversão automática de estruturas de dados nativas do Python (listas, dicionários, números, strings) para seus equivalentes em Rust (Vec, HashMap, inteiros nativos), minimizando a sobrecarga de adaptação.
+- Empacotamento e Distribuição Nativos (Maturin), o processo de build gera arquivos binários dinâmicos, como .so no Linux/macOS ou .pyd no Windows, integrados ao sistema padrão de pacotes do Python (pip/wheel), tornando o uso muito mais simples
+
+### Mecanismos de Funcionamento
+
+A integração entre Rust e Python não exige a reescrita de sistemas inteiros. Seu funcionamento baseia-se no conceito de arquitetura híbrida, onde o Python atua como um orquestrador e uma interface acessível e fácil de usar, enquanto o Rust atua como um motor de execução, o componente encarregado de processar cargas pesadas de trabalho.
+
+1. A Ponte entre as Duas Linguagens (A Camada de Conexão): Como o Python e o Rust lidam com dados de maneiras totalmente diferentes, eles não conseguem conversar diretamente sem um intermediário.
+O mecanismo de funcionamento utiliza uma ferramenta de tradução e transição chamada PyO3. O PyO3 funciona como um "tradutor em tempo real" que realiza duas tarefas essenciais:
+- Traduz Estruturas de Dados: Quando você envia uma lista ou um texto do Python para o Rust, o PyO3 converte esses dados para o formato que o Rust entende. Quando o Rust termina o processamento, o PyO3 converte o resultado de volta para um objeto do Python.
+- Mapeia Funções: Ele registra as funções criadas em Rust no mapa de funções do Python, fazendo com que o Python enxergue o bloco de código escrito em Rust como se fosse um arquivo Python comum importado via import.
+
+2. O Ciclo de Execução do Programa: Para entender a dinâmica de funcionamento na prática, pode-se dividir o fluxo de execução em quatro etapas principais:
+- Chamada e Envio de Tarefa: O script Python inicia a execução normalmente. Quando chega a uma tarefa pesada (como um cálculo complexo ou processamento de arquivos), o Python chama a função em Rust como faria com qualquer outra biblioteca.
+- Troca de Controle e Conversão: O controle do programa é transferido temporariamente do ambiente do Python para o binário em Rust. Os dados passados no parâmetro são ajustados e validados para garantir que a memória do Rust permaneça segura.
+- Execução Isolada em Alta Velocidade: O Rust assume o processamento e executa os cálculos na velocidade nativa do computador. Se necessário, ele pode dividir a tarefa entre vários núcleos do processador simultaneamente sem ser paralisado pelas travas internas do interpretador Python (o mecanismo GIL).
+- Devolução e Retorno: Concluída a tarefa, o Rust empacota o resultado final em uma estrutura compatível com o Python e devolve o controle da aplicação para o script Python, que continua sua execução normal sem perceber a transição.
+
+3. O Mecanismo de Compilação e Empacotamento
+Diferente dos scripts Python (que são interpretados linha por linha enquanto o programa roda), o código Rust precisa ser traduzido com antecedência para linguagem de máquina pura.
+Para que essa biblioteca compilada possa ser usada de forma simples no Python, entra em cena uma ferramenta de empacotamento chamada Maturin:
+- O Maturin pega o código Rust e a camada de tradução do PyO3, compila tudo e gera um pacote de extensão nativo (um arquivo no formato .wheel, similar a qualquer biblioteca baixada do ecossistema do Python).
+- Uma vez instalado no ambiente virtual do Python, esse módulo compilado comporta-se como uma biblioteca tradicional, tornando o mecanismo de distribuição totalmente transparente para o usuário final.
+
+### Aplicações Práticas da Tecnologia
+
+- Análise e Processamento de Dados Massivos: A biblioteca Polars foi construída em Rust com bindings para Python, surgindo como uma alternativa até centenas de vezes mais rápida que o Pandas em determinados cenários.
+- Validação de Dados e Parsing: O Pydantic v2 reescreveu todo o seu núcleo de validação em Rust (pydantic-core), atingindo ganhos expressivos de velocidade sem alterar a API pública em Python.
+- Ferramentas de Desenvolvimento e Linters: O Ruff, um linter e formatador Python amplamente adotado no mercado, é escrito em Rust e consegue ser de 10 a 100 vezes mais rápido que ferramentas legadas como Flake8 e Black.
+- Inteligência Artificial e Processamento de Linguagem Natural: O gerador de tokens do ChatGPT/OpenAI (Tiktoken) utiliza Rust para realizar a tokenização ultra-rápida de grandes volumes de texto consumidos por modelos de linguagem.
+
+
 ## Comparação do Rust com o Python
 
 Embora Python seja versátil, seu desempenho em operações intensivas em CPU é limitado. Rust oferece a possibilidade de escrever trechos de código de alto desempenho que podem ser utilizados de maneira integrada como módulos em aplicações Python[3]. Considerando que o Rust apresenta uma maior eficiência em relação ao python, como já mencionado, o Rust também pode ser um aliado do python, e unir essas tecnologias permite o desenvolvimento de sistemas muito poderosos. Ferramentas como PyO3 e Maturin são usadas para essa conjugação. 
