@@ -24,17 +24,20 @@ Diante disso, a grande proposta do nosso trabalho é como conciliar essas lingua
 
 Rust é uma linguagem de programação relativamente nova. A versão 1.0, que promete a futura estabilidade sintática e semântica da linguagem, foi lançada em maio de 2015. Inicialmente um projeto pessoal de Graydon Hoare, funcionário da Mozilla — e posteriormente apoiado pela Mozilla para contribuir com o desenvolvimento de um novo browser engine "Servo" —, o Rust foi anunciado pela primeira vez em 2010.
 
-	A ideia central por trás da criação do Rust é o desenvolvimento de uma linguagem de programação de sistemas (de baixo nível) que apresente um modelo de gerenciamento de memória seguro, ao mesmo tempo em que incorpora elementos modernos como pattern matching, tipos de dados algébricos, funções de ordem superior (closures) e genéricos. Os princípios norteadores do desenvolvimento da linguagem são: a segurança de memória não deve ser comprometida, as abstrações não devem acarretar custo em tempo de execução e a praticidade é um objetivo fundamental.
+A ideia central por trás da criação do Rust é o desenvolvimento de uma linguagem de programação de sistemas (de baixo nível) que apresente um modelo de gerenciamento de memória seguro, ao mesmo tempo em que incorpora elementos modernos como pattern matching, tipos de dados algébricos, funções de ordem superior (closures) e genéricos. Os princípios norteadores do desenvolvimento da linguagem são: a segurança de memória não deve ser comprometida, as abstrações não devem acarretar custo em tempo de execução e a praticidade é um objetivo fundamental.
 
-	A linguagem foi desenvolvida com o objetivo de substituir linguagens de programação de baixo nível (como C e C++) em seus respectivos domínios de aplicação. Um dos problemas mais significativos na programação em C/C++ é a segurança de memória. Os erros mais comuns envolvem ponteiros que referenciam regiões de memória inválidas (por exemplo, uso após liberação e acesso fora dos limites) e vazamentos de memória (memória que não está mais em uso, mas não foi devidamente deslocada).
+A linguagem foi desenvolvida com o objetivo de substituir linguagens de programação de baixo nível (como C e C++) em seus respectivos domínios de aplicação. Um dos problemas mais significativos na programação em C/C++ é a segurança de memória. Os erros mais comuns envolvem ponteiros que referenciam regiões de memória inválidas (por exemplo, uso após liberação e acesso fora dos limites) e vazamentos de memória (memória que não está mais em uso, mas não foi devidamente deslocada).
 
-	Por esse motivo, uma das características mais importantes do Rust são as garantias de segurança de memória que ele oferece. Esse recurso é particularmente relevante para a programação concorrente e paralela, pois ajuda a evitar problemas típicos — e inerentes — a esses paradigmas de programação.
+Por esse motivo, uma das características mais importantes do Rust são as garantias de segurança de memória que ele oferece. Esse recurso é particularmente relevante para a programação concorrente e paralela, pois ajuda a evitar problemas típicos — e inerentes — a esses paradigmas de programação.
 
 ### Principais Conceitos
 
 A integração entre Rust e Python baseia-se na criação de extensões nativas. Em vez de executar scripts inteiros em Rust, partes críticas do código são isoladas em bibliotecas estáticas ou dinâmicas compiladas em código de máquina e expostas como módulos no ecossistema Python. Esses são os principais conceitos dessa arquitetura:
+
 - ABI / C-ABI (Application Binary Interface): O interpretador padrão do Python (CPython) é escrito em C e expõe uma API binária nativa. O Rust possui suporte para a chamada de funções externas via C-ABI, atuando como uma linguagem capaz de interagir diretamente no nível do CPython sem adicionar uma camada genérica pesada.
+
 - Foreign Function Interface (FFI): É o mecanismo que permite que linguagens de programação distintas invoquem rotinas umas das outras. No ecossistema Rust-Python, o FFI faz a ponte direta entre a memória gerenciada pelo Python e a memória gerenciada pelo Rust.
+
 - Bindings Ergonômicos (PyO3): Em vez de escrever FFI manual lidando diretamente com os ponteiros C, o ecossistema moderno utiliza o PyO3 — uma biblioteca que gera automaticamente o código FFI necessário utilizando macros procedurais em Rust (#[pyfunction], #[pymodule], #[pyclass]).
 
 ### Características Principais
