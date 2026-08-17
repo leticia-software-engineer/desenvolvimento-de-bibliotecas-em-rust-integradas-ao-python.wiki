@@ -84,9 +84,6 @@ Um exemplo de sucesso da junção de Rust e Python é a própria biblioteca Pyda
 
 Além disso, ao considerar uma pesquisa realizada por Jakub Mańturz e Marek Miłosz documentada no artigo “Comparative analysis of Python and Rust: evaluating their combined impact on performance” notou-se que ao analisar o desempenho temporal comparando as linguagens de programação Python e Rust aplicadas a algoritmos de ordenação com uma amostra de 100 conjuntos de dados, cada um contendo 10.000 números inteiros não ordenados, variando de: 1 até 100.000.000, o Rust conseguiu concluir a ordenação em todos os algoritmos aplicados em um tempo significativamente inferior ao tempo que o python precisou para estruturar esses dados[5], isso se dá pelo fato de que o Rust é uma linguagem compilada de baixo nível que traduz o código diretamente para a máquina antes de rodar, enquanto o Python é uma linguagem interpretada que roda linha por linha em tempo de execução. Além disso, o Rust gerencia a memória de forma rígida sem coletor de lixo e permite o uso total de vários núcleos de CPU sem travas.
 
-<div align="center">
-  <img src="<img width="538" height="543" alt="Captura de tela 2026-08-15 233258" src="https://github.com/user-attachments/assets/3e4e2640-9cb9-494c-a8b9-a0fc603215fd" />" width="300" alt="Exemplo">
-</div>
 <img width="538" height="543" alt="Captura de tela 2026-08-15 233258" src="https://github.com/user-attachments/assets/3e4e2640-9cb9-494c-a8b9-a0fc603215fd" />
 
 A imagem acima exibe os resultados obtidos com os testes utilizando os algoritmos de ordenação presentes no artigo citado[5].
