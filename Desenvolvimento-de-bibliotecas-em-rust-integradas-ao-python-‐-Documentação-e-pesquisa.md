@@ -22,7 +22,13 @@ Diante disso, a grande proposta do nosso trabalho é como conciliar essas lingua
 
 ## Contextualização Histórica
 
-## Conceitos, características, funcionamento e mecanismos de aplicação
+Rust é uma linguagem de programação relativamente nova. A versão 1.0, que promete a futura estabilidade sintática e semântica da linguagem, foi lançada em maio de 2015. Inicialmente um projeto pessoal de Graydon Hoare, funcionário da Mozilla — e posteriormente apoiado pela Mozilla para contribuir com o desenvolvimento de um novo browser engine "Servo" —, o Rust foi anunciado pela primeira vez em 2010.
+
+	A ideia central por trás da criação do Rust é o desenvolvimento de uma linguagem de programação de sistemas (de baixo nível) que apresente um modelo de gerenciamento de memória seguro, ao mesmo tempo em que incorpora elementos modernos como pattern matching, tipos de dados algébricos, funções de ordem superior (closures) e genéricos. Os princípios norteadores do desenvolvimento da linguagem são: a segurança de memória não deve ser comprometida, as abstrações não devem acarretar custo em tempo de execução e a praticidade é um objetivo fundamental.
+
+	A linguagem foi desenvolvida com o objetivo de substituir linguagens de programação de baixo nível (como C e C++) em seus respectivos domínios de aplicação. Um dos problemas mais significativos na programação em C/C++ é a segurança de memória. Os erros mais comuns envolvem ponteiros que referenciam regiões de memória inválidas (por exemplo, uso após liberação e acesso fora dos limites) e vazamentos de memória (memória que não está mais em uso, mas não foi devidamente deslocada).
+
+	Por esse motivo, uma das características mais importantes do Rust são as garantias de segurança de memória que ele oferece. Esse recurso é particularmente relevante para a programação concorrente e paralela, pois ajuda a evitar problemas típicos — e inerentes — a esses paradigmas de programação.
 
 ### Principais Conceitos
 
