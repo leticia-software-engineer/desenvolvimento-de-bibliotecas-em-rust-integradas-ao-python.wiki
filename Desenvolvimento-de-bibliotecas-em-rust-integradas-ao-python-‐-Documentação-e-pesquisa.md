@@ -22,7 +22,7 @@ Diante disso, a grande proposta do nosso trabalho é como conciliar essas lingua
 
 ## Contextualização Histórica
 
-Rust é uma linguagem de programação relativamente nova. A versão 1.0, que promete a futura estabilidade sintática e semântica da linguagem, foi lançada em maio de 2015. Inicialmente um projeto pessoal de Graydon Hoare, funcionário da Mozilla — e posteriormente apoiado pela Mozilla para contribuir com o desenvolvimento de um novo browser engine "Servo" —, o Rust foi anunciado pela primeira vez em 2010.
+Rust é uma linguagem de programação relativamente nova. A versão 1.0, que promete a futura estabilidade sintática e semântica da linguagem, foi lançada em maio de 2015. Inicialmente um projeto pessoal de Graydon Hoare, funcionário da Mozilla — e posteriormente apoiado pela Mozilla para contribuir com o desenvolvimento de um novo browser engine "Servo" —, o Rust foi anunciado pela primeira vez em 2010[2].
 
 A ideia central por trás da criação do Rust é o desenvolvimento de uma linguagem de programação de sistemas (de baixo nível) que apresente um modelo de gerenciamento de memória seguro, ao mesmo tempo em que incorpora elementos modernos como pattern matching, tipos de dados algébricos, funções de ordem superior (closures) e genéricos. Os princípios norteadores do desenvolvimento da linguagem são: a segurança de memória não deve ser comprometida, as abstrações não devem acarretar custo em tempo de execução e a praticidade é um objetivo fundamental.
 
@@ -315,7 +315,7 @@ Em suma, a utilização de Rust é mais justificada por suas características es
 
 [1] BOEIRA, Julia Naomi. Programação Funcional e Concorrente em Rust. Editora Casa do Código, 2018.
 
-[2]
+[2] WIKIPEDIA CONTRIBUTORS. Rust (programming language). Disponível em: <https://en.wikipedia.org/w/index.php?title=Rust_(programming_language)&oldid=1369657030>. Acesso em: 17 ago. 2026.
 
 [3] Medium. Disponível em: <https://medium.com/@mdbaraujo/pyo3-integra%C3%A7%C3%A3o-entre-rust-e-python-4afbbf7f9bbe>. Acesso em: 16 ago. 2026.
 
